@@ -1,0 +1,40 @@
+/* Custom Contact Form - front-end styles. Override any of the variables in your theme. */
+.ccf-wrapper {
+	--ccf-accent: #4f46e5;
+	--ccf-accent-dark: #4338ca;
+	--ccf-border: #d1d5db;
+	--ccf-text: #111827;
+	--ccf-error: #dc2626;
+	--ccf-radius: 8px;
+	max-width: 760px;
+	color: var(--ccf-text);
+}
+.ccf-wrapper *, .ccf-wrapper *::before, .ccf-wrapper *::after { box-sizing: border-box; }
+.ccf-hp { position: absolute !important; left: -9999px !important; top: auto !important; width: 1px; height: 1px; overflow: hidden; }
+.ccf-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px 16px; }
+.ccf-col-12 { grid-column: span 12; }
+.ccf-col-6 { grid-column: span 6; }
+@media (max-width: 600px) { .ccf-col-6 { grid-column: span 12; } }
+.ccf-field label, .ccf-field legend { display: block; margin: 0 0 6px; font-weight: 600; font-size: .95em; padding: 0; }
+.ccf-field input[type="text"], .ccf-field input[type="email"], .ccf-field input[type="tel"], .ccf-field input[type="number"], .ccf-field input[type="url"], .ccf-field input[type="date"], .ccf-field select, .ccf-field textarea {
+	display: block; width: 100%; padding: 11px 14px; border: 1px solid var(--ccf-border); border-radius: var(--ccf-radius); background: #fff; color: var(--ccf-text); font: inherit; line-height: 1.4; box-shadow: none; transition: border-color .15s, box-shadow .15s;
+}
+.ccf-field textarea { resize: vertical; min-height: 130px; }
+.ccf-field input:focus, .ccf-field select:focus, .ccf-field textarea:focus { outline: 0; border-color: var(--ccf-accent); box-shadow: 0 0 0 3px rgba(79, 70, 229, .18); }
+.ccf-field.has-error input, .ccf-field.has-error select, .ccf-field.has-error textarea { border-color: var(--ccf-error); }
+.ccf-choices { border: 0; margin: 0; padding: 0; }
+.ccf-field label.ccf-choice { display: flex; align-items: center; gap: 8px; font-weight: 400; margin: 0 0 6px; cursor: pointer; }
+.ccf-choice input { margin: 0; width: auto; }
+.ccf-req { color: var(--ccf-error); }
+.ccf-error { display: block; margin-top: 5px; color: var(--ccf-error); font-size: .85em; }
+.ccf-error:empty { display: none; }
+.ccf-actions { margin-top: 20px; }
+.ccf-submit { display: inline-flex; align-items: center; justify-content: center; padding: 12px 28px; border: 0; border-radius: var(--ccf-radius); background: var(--ccf-accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: background .15s, opacity .15s; }
+.ccf-submit:hover { background: var(--ccf-accent-dark); }
+.ccf-submit:disabled { opacity: .65; cursor: not-allowed; }
+.ccf-response { margin-top: 16px; }
+.ccf-response:empty { display: none; }
+.ccf-response .ccf-msg { padding: 12px 16px; border-radius: var(--ccf-radius); font-weight: 500; }
+.ccf-response .ccf-msg-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+.ccf-response .ccf-msg-err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+.ccf-admin-note { padding: 10px 14px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; }
